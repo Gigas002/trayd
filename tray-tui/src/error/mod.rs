@@ -32,3 +32,9 @@ impl From<ClientError> for TuiError {
         }
     }
 }
+
+impl From<std::convert::Infallible> for TuiError {
+    fn from(never: std::convert::Infallible) -> Self {
+        match never {}
+    }
+}

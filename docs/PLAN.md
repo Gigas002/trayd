@@ -69,7 +69,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 - [x] 1.3 `trayd-app`: protocol, codec, client; the binaries use it. Done when the wire
       golden is identical.
 - [x] 1.4 `trayd-tui-ui`: tokens, atoms, molecules; tray-tui draws with them.
-- [ ] 1.5 tray-tui: the loop with its ports, `screens/tray` as state + view model + view,
+- [x] 1.5 tray-tui: the loop with its ports, `screens/tray` as state + view model + view,
       `widgets/`. Done when the tray-tui sessions are identical.
 - [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
       Migration pending emptied.
@@ -89,3 +89,9 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
   scripts: navigation, activation, menus and submenus, disabled rows, errors, the
   daemon's updates and absence, an empty tray, quitting; 3 sizes) are identical, every
   frame and every request.
+- 1.5: tray-tui's loop takes the terminal's input, the daemon's news, the terminal and a
+  `Tray` port (the socket client in the binary, a scripted fake in the tests); keys come
+  as tray-tui's own `Key`; the screen returns what to ask the daemon and takes the answer.
+  The 33 sessions of 1.4, now through the screen, the real socket `Tray` and the view, are
+  identical to the ones before 1.4. Tests: 51, each layer on its own; 40 runs and 20 in
+  parallel without a failure.

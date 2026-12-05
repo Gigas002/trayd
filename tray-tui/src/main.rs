@@ -4,13 +4,17 @@ mod app;
 mod config;
 mod error;
 mod logger;
+mod screens;
+#[cfg(test)]
+mod testing;
+mod ui;
+mod widgets;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::Parser;
 
-use crate::app::App;
 use crate::config::Config;
 use crate::error::TuiError;
 
@@ -47,5 +51,5 @@ async fn run() -> Result<(), TuiError> {
     let cli = Cli::parse();
     let config = Config::load(cli.config.as_deref())?;
     let socket_path = config.resolve_socket(cli.socket)?;
-    App::run(socket_path).await
+    app::run(socket_path).await
 }

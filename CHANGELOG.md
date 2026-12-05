@@ -38,6 +38,7 @@ Findings and fixes from the audit in [`docs/AUDIT.md`](docs/AUDIT.md).
 - **`libtrayd`**: new items' properties are read with one `GetAll` instead of 13 `Get` calls; the well-known name of path-registered apps is looked up once instead of on every `NewIcon`.
 - **`trayctl`**: `--dmenu-cmd` runs through `sh -c`.
 - Live tests run on a private `dbus-daemon` and are no longer `#[ignore]`d.
+- tray-tui's internals: one screen as state, view model and view; its loop takes its ports, so it is tested with fakes. Nothing it draws or asks changes.
 - New `trayd-tui-ui` crate: tray-tui's look (styles by role, atoms, a titled list); tray-tui draws the same.
 - New `trayd-app` crate: the IPC protocol, its line codec and the socket client that trayd, trayctl and tray-tui share (trayctl and tray-tui had their own copies). The wire is unchanged byte for byte, and so is trayctl's output. When the daemon sends a line that is no response, trayctl's and tray-tui's error says `untagged enum IpcResponse` (was `Response`).
 

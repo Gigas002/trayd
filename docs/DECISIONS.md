@@ -94,3 +94,14 @@ an older client doesn't know fails to decode instead of printing.
 selected) in the terminal's own colors; tray-tui has no theme file, and gains none.
 **Why**: the look moves without changing (ARCHITECTURE.md §4.1); a theme file would be a
 feature. **Alternatives**: a palette struct with configurable colors (nothing reads one).
+
+### tray-tui: the screen asks, the loop calls
+
+**Decision**: a key that needs the daemon returns a `Request`; the loop sends it through
+the `Tray` port and hands the answer to the screen. The port has `get_menu` and
+`activate` only: the first snapshot and the subscription stay in `app/`, which feeds the
+news to the loop as a channel. A connection per request, as before.
+**Why**: the screen stays free of IO and async, so its tests are plain calls; the loop is
+tested with a scripted fake tray (ARCHITECTURE.md §7.7). **Alternatives**: an async
+screen holding the client (its tests need a daemon); one long-lived connection (a change
+in behavior: a daemon restart would break it).
