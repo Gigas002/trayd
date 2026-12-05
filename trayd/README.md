@@ -10,5 +10,5 @@ May depend on: `libtrayd`, `trayd-app`; restricted libraries: `clap`, `toml`,
 | ------ | ---- |
 | `cli`, `config`, `logger` | The flags, the config file, logging |
 | `daemon` | Runs the host and the socket server until a signal |
-| `ipc` | The socket server, and `ping` |
+| `ipc` | The socket server (on `trayd-app`'s protocol and codec), and `ping` |
 | `error` | The binary's errors |

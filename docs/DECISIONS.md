@@ -69,3 +69,21 @@ holds the whole group until it's fixed in that pull request.
 **Decision**: the workspace warns on `missing_docs` and forbids `unsafe_code` (each crate
 forbade it with an attribute already). **Why**: one place for the lints every crate
 follows; the gates treat warnings as errors.
+
+### trayd-app: the protocol, the codec, the client
+
+**Decision**: `trayd-app` holds the messages, the line codec (with the request size
+limit) and the socket client; the server stays in `trayd`, the only crate that serves.
+trayctl's JSON for scripts (`items`, `subscribe`) is in `trayd-app`'s `output`: it writes
+`item_is_menu` even when false, unlike the wire, and scripts read it. **Why**: one copy of
+the wire types instead of three, and `serde_json` only where CRATES.md allows it.
+**Alternatives**: a crate for the protocol alone (the client is what the frontends share
+most). **Cost**: when the daemon sends a line that is no response, trayctl's and tray-tui's
+error names the shared type (`untagged enum IpcResponse`, as `trayd ping` already did)
+instead of their old copy's (`Response`).
+
+### The clients read the error code as the protocol's
+
+**Decision**: the clients decode the daemon's error code as `ErrorCode`, not a string.
+**Why**: the daemon and its clients ship together, from one workspace. **Cost**: a code
+an older client doesn't know fails to decode instead of printing.

@@ -15,8 +15,8 @@ path = "src/main.rs"
 base64-ng = { workspace = true }
 clap = { workspace = true }
 libtrayd = { workspace = true }
+trayd-app = { workspace = true }
 serde = { workspace = true }
-serde_json = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["signal"] }
 toml = { workspace = true }

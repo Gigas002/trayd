@@ -66,7 +66,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 
 - [x] 1.1 Dependencies updated, dependabot grouped (8d57f1a).
 - [x] 1.2 Workspace lints; public items documented; module folders (`error/`).
-- [ ] 1.3 `trayd-app`: protocol, codec, client; the binaries use it. Done when the wire
+- [x] 1.3 `trayd-app`: protocol, codec, client; the binaries use it. Done when the wire
       golden is identical.
 - [ ] 1.4 `trayd-tui-ui`: tokens, atoms, molecules; tray-tui draws with them.
 - [ ] 1.5 tray-tui: the loop with its ports, `screens/tray` as state + view model + view,
@@ -79,3 +79,9 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 - 1.1 8d57f1a.
 - 1.2: the lints moved from each crate's attribute to the workspace; `error.rs` and
   libtrayd's `dbus/` files became module folders; each crate has a README.
+- 1.3: the wire golden (every request trayctl and tray-tui send, their results and errors,
+  trayctl's printed JSON; every response the daemon writes and how it parses requests) is
+  identical, except one error text: an invalid line from the daemon is reported as
+  `untagged enum IpcResponse` (was `Response`), as `trayd ping` already did. The binaries'
+  tests of their private wire copies went with the copies; trayd-app's client is tested
+  against a fake daemon.

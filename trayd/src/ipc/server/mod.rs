@@ -8,8 +8,9 @@ use tokio::sync::broadcast::error::RecvError;
 use libtrayd::{ItemId, PixmapData, TrayHost, TraydError};
 
 use crate::error::TraydBinError;
-use crate::ipc::codec;
-use crate::ipc::protocol::{
+
+use trayd_app::codec::{self, CodecError};
+use trayd_app::protocol::{
     Cmd, ErrorCode, IpcResponse, MenuItem, MinimalTrayItem, OkPayload, PixmapIcon, TrayEvent, V,
 };
 
@@ -63,7 +64,7 @@ async fn handle_connection(stream: UnixStream, host: TrayHost) {
         let req = match codec::read_request(&mut reader).await {
             Ok(Some(r)) => r,
             Ok(None) => return,
-            Err(e @ TraydBinError::Json(_)) => {
+            Err(e @ CodecError::Json(_)) => {
                 // The line was framed correctly; the client can carry on.
                 tracing::debug!(%e, "invalid IPC request");
                 let resp = IpcResponse::err(ErrorCode::InvalidRequest, e.to_string());
@@ -72,7 +73,7 @@ async fn handle_connection(stream: UnixStream, host: TrayHost) {
                 }
                 continue;
             }
-            Err(e @ TraydBinError::RequestTooLong) => {
+            Err(e @ CodecError::RequestTooLong) => {
                 // The rest of the line is still unread: close the connection.
                 tracing::debug!(%e, "invalid IPC request");
                 let resp = IpcResponse::err(ErrorCode::InvalidRequest, e.to_string());
@@ -392,3 +393,6 @@ fn to_minimal(item: &libtrayd::TrayItem) -> MinimalTrayItem {
 async fn items_snapshot(host: &TrayHost) -> Vec<MinimalTrayItem> {
     host.items().await.iter().map(to_minimal).collect()
 }
+
+#[cfg(test)]
+mod tests;

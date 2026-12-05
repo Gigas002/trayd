@@ -4,7 +4,6 @@
 mod cli;
 mod dmenu;
 mod error;
-mod ipc;
 mod logger;
 
 use std::process::ExitCode;

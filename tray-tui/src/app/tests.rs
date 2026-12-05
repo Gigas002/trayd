@@ -1,5 +1,5 @@
 use super::{App, MenuLevel, Update, View};
-use crate::ipc::{MenuItem, MinimalTrayItem};
+use trayd_app::protocol::{MenuItem, MinimalTrayItem};
 
 fn make_tray_item(app_id: &str) -> MinimalTrayItem {
     MinimalTrayItem {
@@ -12,6 +12,9 @@ fn make_tray_item(app_id: &str) -> MinimalTrayItem {
         tooltip_title: None,
         tooltip_description: None,
         overlay_icon_handle: None,
+        icon_theme_path: None,
+        has_pixmap: false,
+        overlay_has_pixmap: false,
     }
 }
 
@@ -23,6 +26,8 @@ fn make_menu_item(id: u32, label: &str, is_submenu: bool) -> MenuItem {
         enabled: true,
         separator: false,
         checked: None,
+        icon_name: None,
+        icon_png: None,
         shortcut: None,
     }
 }

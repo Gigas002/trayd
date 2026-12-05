@@ -3,7 +3,9 @@ use std::path::PathBuf;
 use clap::{Parser, Subcommand};
 
 use crate::error::CtlError;
-use crate::ipc::{IpcClient, TrayEvent};
+use trayd_app::client::IpcClient;
+use trayd_app::output;
+use trayd_app::protocol::{Orientation, TrayEvent};
 
 #[derive(Debug, Parser)]
 #[command(
@@ -85,7 +87,9 @@ impl Cli {
     pub async fn run(self) -> Result<(), CtlError> {
         let socket_path = self.socket.map_or_else(default_socket_path, Ok)?;
 
-        let mut client = IpcClient::connect(&socket_path).await?;
+        let mut client = IpcClient::connect(&socket_path)
+            .await
+            .map_err(CtlError::from)?;
 
         match self.command {
             Command::Menu { app_id, dmenu_cmd } => {
@@ -95,28 +99,33 @@ impl Cli {
             Command::Items => {
                 tracing::debug!("trayctl items");
                 let items = client.get_items().await?;
-                let json = serde_json::to_string_pretty(&items).map_err(CtlError::Json)?;
-                println!("{json}");
+                println!("{}", output::items_pretty(&items));
                 Ok(())
             }
-            Command::Activate { item_id, app_id } => client.activate(&app_id, item_id).await,
+            Command::Activate { item_id, app_id } => Ok(client.activate(&app_id, item_id).await?),
             Command::SecondaryActivate { x, y, app_id } => {
-                client.secondary_activate(&app_id, x, y).await
+                Ok(client.secondary_activate(&app_id, x, y).await?)
             }
             Command::Scroll {
                 delta,
                 horizontal,
                 app_id,
-            } => client.scroll(&app_id, delta, horizontal).await,
-            Command::ContextMenu { x, y, app_id } => client.context_menu(&app_id, x, y).await,
+            } => {
+                let orientation = if horizontal {
+                    Orientation::Horizontal
+                } else {
+                    Orientation::Vertical
+                };
+                Ok(client.scroll(&app_id, delta, orientation).await?)
+            }
+            Command::ContextMenu { x, y, app_id } => Ok(client.context_menu(&app_id, x, y).await?),
             Command::Subscribe => {
                 tracing::debug!("trayctl subscribe");
                 client.subscribe().await?;
                 loop {
-                    match client.recv_event().await {
+                    match client.recv_event().await.map_err(CtlError::from) {
                         Ok(TrayEvent::Update(items)) => {
-                            let json = serde_json::to_string(&items).map_err(CtlError::Json)?;
-                            println!("{json}");
+                            println!("{}", output::items_line(&items));
                         }
                         Err(CtlError::DaemonUnreachable(_)) => return Ok(()),
                         Err(e) => return Err(e),

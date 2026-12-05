@@ -1,6 +1,6 @@
 # tray-tui
 
-The tray in a terminal, over trayd's socket: the items, their menus and submenus,
+The tray in a terminal, over trayd's socket (`trayd-app`'s client): the items, their menus and submenus,
 activation; it follows the tray as items come and go.
 
 May depend on: `trayd-app`, `trayd-tui-ui`; restricted libraries: `clap`, `ratatui`,
@@ -10,5 +10,4 @@ May depend on: `trayd-app`, `trayd-tui-ui`; restricted libraries: `clap`, `ratat
 | ------ | ---- |
 | `config`, `logger` | The config file; logging, paused while the screen is drawn |
 | `app` | The terminal, the loop, the items and menu views |
-| `ipc` | The socket client |
 | `error` | The binary's errors |

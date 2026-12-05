@@ -8,8 +8,13 @@ pub enum TraydBinError {
     #[error(transparent)]
     Io(#[from] std::io::Error),
 
+    /// A line from the daemon that is not a valid response.
     #[error("json error: {0}")]
-    Json(#[from] serde_json::Error),
+    Json(String),
+
+    /// The socket's line codec failed.
+    #[error(transparent)]
+    Codec(#[from] trayd_app::codec::CodecError),
 
     #[error("config error: {0}")]
     Config(String),
@@ -28,7 +33,4 @@ pub enum TraydBinError {
 
     #[error("{0} exists and is not a socket; refusing to replace it")]
     SocketPathTaken(String),
-
-    #[error("request longer than {} bytes", crate::ipc::codec::MAX_REQUEST_LEN)]
-    RequestTooLong,
 }

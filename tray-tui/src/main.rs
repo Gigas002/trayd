@@ -3,7 +3,6 @@
 mod app;
 mod config;
 mod error;
-mod ipc;
 mod logger;
 
 use std::path::PathBuf;

@@ -25,7 +25,7 @@ flowchart TD
         trayd_tui_ui[trayd-tui-ui: planned]
     end
     subgraph l2 [Use cases]
-        trayd_app[trayd-app: planned]
+        trayd_app[trayd-app]
     end
     subgraph l3 [Domain and its IO]
         libtrayd[libtrayd]
@@ -70,7 +70,7 @@ flowchart TD
 | Crate | Layer | Owns | Never |
 | ----- | ----- | ---- | ----- |
 | `libtrayd` | Domain and its IO | The StatusNotifier tray host over D-Bus: items, menus, the model | argument parsing, the IPC wire |
-| `trayd-app` (planned) | Use cases | The IPC protocol trayd, trayctl and tray-tui share: its messages and the socket client, so each stops carrying its own copy (each binary's `ipc/`) | drawing, argument parsing |
+| `trayd-app` | Use cases | The IPC protocol trayd, trayctl and tray-tui share: its messages, the line codec and the socket client, and the items as trayctl prints them | drawing, argument parsing |
 | `trayd-tui-ui` (planned) | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `trayd` | Frontend | The tray daemon and its CLI: cli, config, logger, the daemon | the wire format's code |
 | `trayctl` | Frontend | The one-shot menu orchestrator: cli, logger, the dmenu bridge | the wire format's code |

@@ -12,7 +12,8 @@ use ratatui::widgets::{Block, Borders, List, ListItem, ListState, Paragraph};
 use tokio::sync::mpsc;
 
 use crate::error::TuiError;
-use crate::ipc::{IpcClient, MenuItem, MinimalTrayItem, TrayEvent};
+use trayd_app::client::IpcClient;
+use trayd_app::protocol::{MenuItem, MinimalTrayItem, TrayEvent};
 
 // ---------------------------------------------------------------------------
 // View state
@@ -530,7 +531,7 @@ async fn subscribe_task(socket_path: PathBuf, tx: mpsc::Sender<Update>) {
 
 async fn run_subscribe(socket_path: &Path, tx: &mpsc::Sender<Update>) -> Result<(), TuiError> {
     let mut client = IpcClient::connect(socket_path).await?;
-    client.send_subscribe().await?;
+    client.subscribe().await?;
     loop {
         match client.recv_event().await? {
             TrayEvent::Update(items) => {

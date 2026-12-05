@@ -1891,12 +1891,12 @@ dependencies = [
  "clap",
  "ratatui",
  "serde",
- "serde_json",
  "thiserror 2.0.21",
  "tokio",
  "toml",
  "tracing",
  "tracing-subscriber",
+ "trayd-app",
 ]
 
 [[package]]
@@ -1904,12 +1904,11 @@ name = "trayctl"
 version = "0.3.0"
 dependencies = [
  "clap",
- "serde",
- "serde_json",
  "thiserror 2.0.21",
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "trayd-app",
 ]
 
 [[package]]
@@ -1920,12 +1919,23 @@ dependencies = [
  "clap",
  "libtrayd",
  "serde",
- "serde_json",
  "thiserror 2.0.21",
  "tokio",
  "toml",
  "tracing",
  "tracing-subscriber",
+ "trayd-app",
+]
+
+[[package]]
+name = "trayd-app"
+version = "0.3.0"
+dependencies = [
+ "libtrayd",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
 ]
 
 [[package]]
