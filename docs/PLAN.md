@@ -71,7 +71,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 - [x] 1.4 `trayd-tui-ui`: tokens, atoms, molecules; tray-tui draws with them.
 - [x] 1.5 tray-tui: the loop with its ports, `screens/tray` as state + view model + view,
       `widgets/`. Done when the tray-tui sessions are identical.
-- [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
+- [x] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
       Migration pending emptied.
 
 ## Progress
@@ -95,3 +95,9 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
   The 33 sessions of 1.4, now through the screen, the real socket `Tray` and the view, are
   identical to the ones before 1.4. Tests: 51, each layer on its own; 40 runs and 20 in
   parallel without a failure.
+- 1.6: the template's scripts; CI's `crates` job; release builds stripped. `stress.sh 20`
+  first hung: two libtrayd live tests lost the first change after registration under
+  load, a bug older than this plan (fixed in 111afa2, with a regression test); then 20
+  runs of 7 binaries, 0 failures. The release tray-tui in a pseudo-terminal against a
+  real trayd on a private bus (an empty tray, the keys, quitting) draws what the binary
+  from before 1.4 draws, and exits 0.
