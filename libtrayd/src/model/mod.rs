@@ -74,7 +74,9 @@ impl std::fmt::Display for TrayStatus {
 /// Direction of a [`crate::host::TrayHost::scroll`] request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ScrollOrientation {
+    /// Up and down.
     Vertical,
+    /// Left and right.
     Horizontal,
 }
 
@@ -95,7 +97,9 @@ impl ScrollOrientation {
 /// Bytes are ARGB32 in big-endian byte order (per the SNI specification).
 #[derive(Debug, Clone)]
 pub struct IconPixmap {
+    /// Width in pixels.
     pub width: i32,
+    /// Height in pixels.
     pub height: i32,
     /// Raw ARGB32 bytes.
     pub data: Vec<u8>,

@@ -1,5 +1,5 @@
 use super::{find_selected, menu_lines, spawn_dmenu};
-use crate::ipc::MenuItem;
+use trayd_app::protocol::MenuItem;
 
 fn make_item(item_id: u32, label: &str, is_submenu: bool) -> MenuItem {
     MenuItem {
@@ -9,6 +9,9 @@ fn make_item(item_id: u32, label: &str, is_submenu: bool) -> MenuItem {
         enabled: true,
         separator: false,
         checked: None,
+        icon_name: None,
+        icon_png: None,
+        shortcut: None,
     }
 }
 

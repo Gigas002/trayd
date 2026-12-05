@@ -1,4 +1,5 @@
-#![forbid(unsafe_code)]
+//! trayd: the system tray daemon. Hosts the StatusNotifier items over D-Bus and serves
+//! them to bars and menus on a Unix socket (docs/IPC.md); `trayd ping` checks it runs.
 
 mod cli;
 mod config;

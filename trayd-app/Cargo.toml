@@ -1,0 +1,19 @@
+[package]
+name = "trayd-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+keywords.workspace = true
+repository.workspace = true
+description = "What trayd's frontends share: the IPC protocol, its line codec and the socket client."
+publish = false
+
+[dependencies]
+libtrayd = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

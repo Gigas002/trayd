@@ -14,3 +14,6 @@ tracing    = { workspace = true }
 tokio        = { workspace = true }
 tokio-stream = { version = "0.1", default-features = false }
 zbus       = { version = "6", default-features = false, features = ["tokio", "proxy", "service"] }
+
+[lints]
+workspace = true

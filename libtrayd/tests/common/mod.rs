@@ -163,6 +163,9 @@ pub struct FakeState {
     pub lazy_submenus: Vec<i32>,
     /// Never answer property reads (simulates a hung app).
     pub hang: bool,
+    /// On the first `Title` read, change the title to this and emit `NewTitle`, then
+    /// answer with the old one: an app that changes while the host reads it.
+    pub retitle_on_read: Option<String>,
     // Recorded calls:
     pub activations: Vec<(i32, i32)>,
     pub secondary_activations: Vec<(i32, i32)>,
@@ -187,6 +190,7 @@ impl Default for FakeState {
             menu: vec![Row::label(1, "Open"), Row::label(2, "Quit")],
             lazy_submenus: Vec::new(),
             hang: false,
+            retitle_on_read: None,
             activations: Vec::new(),
             secondary_activations: Vec::new(),
             scrolls: Vec::new(),
@@ -250,8 +254,16 @@ impl FakeItem {
         self.read(|_| "ApplicationStatus".to_owned()).await
     }
     #[zbus(property)]
-    async fn title(&self) -> String {
-        self.read(|s| s.title.clone()).await
+    async fn title(&self, #[zbus(connection)] conn: &zbus::Connection) -> String {
+        let old = self.read(|s| s.title.clone()).await;
+        let retitle = self.state.lock().unwrap().retitle_on_read.take();
+        if let Some(new) = retitle {
+            self.state.lock().unwrap().title = new;
+            let emitter = SignalEmitter::new(conn, "/StatusNotifierItem").unwrap();
+            // Sent before the reply, so the host gets the signal before the old title.
+            Self::new_title(&emitter).await.unwrap();
+        }
+        old
     }
     #[zbus(property)]
     async fn status(&self) -> String {

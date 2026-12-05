@@ -1,34 +1,31 @@
-pub mod codec;
-pub mod protocol;
-pub mod server;
+//! trayd's socket: the server ([`server`]) and `trayd ping`.
 
-#[cfg(test)]
-mod tests;
+pub mod server;
 
 use std::path::Path;
 
-use tokio::io::BufReader;
-use tokio::net::UnixStream;
+use trayd_app::client::{ClientError, IpcClient};
 
-use self::codec as ipc_codec;
-use self::protocol::{Cmd, IpcRequest, IpcResponse, OkPayload};
 use crate::error::TraydBinError;
 
+/// Asks the daemon at `socket_path` whether it answers, and prints `pong` when it does.
+///
+/// # Errors
+///
+/// [`TraydBinError::DaemonUnreachable`] when nothing listens there,
+/// [`TraydBinError::UnexpectedResponse`] for anything but `pong`, and the socket's errors.
 pub async fn ping(socket_path: &Path) -> Result<(), TraydBinError> {
-    let stream = UnixStream::connect(socket_path)
+    let mut client = IpcClient::connect(socket_path)
         .await
         .map_err(|_| TraydBinError::DaemonUnreachable(socket_path.display().to_string()))?;
 
-    let (read, mut write) = stream.into_split();
-    let mut reader = BufReader::new(read);
-
-    ipc_codec::write_request(&mut write, &IpcRequest::new(Cmd::Ping)).await?;
-
-    match ipc_codec::read_response(&mut reader).await? {
-        Some(IpcResponse::Ok(r)) if r.payload == OkPayload::Pong => {
+    match client.ping().await {
+        Ok(()) => {
             println!("pong");
             Ok(())
         }
-        _ => Err(TraydBinError::UnexpectedResponse),
+        Err(ClientError::Io(err)) => Err(err.into()),
+        Err(ClientError::Json(err)) => Err(TraydBinError::Json(err.to_string())),
+        Err(_) => Err(TraydBinError::UnexpectedResponse),
     }
 }

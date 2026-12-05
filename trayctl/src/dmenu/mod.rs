@@ -7,7 +7,8 @@ use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::process::Command;
 
 use crate::error::CtlError;
-use crate::ipc::{IpcClient, MenuItem};
+use trayd_app::client::IpcClient;
+use trayd_app::protocol::MenuItem;
 
 /// Drive the dmenu submenu loop for `app_id`.
 ///

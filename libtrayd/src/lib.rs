@@ -1,8 +1,7 @@
 //! Tray host library: D-Bus StatusNotifier + DBusMenu (no IPC, no CLI).
 
-#![forbid(unsafe_code)]
-
 pub mod dbus;
+/// The library's error type.
 pub mod error;
 pub mod host;
 pub mod model;
