@@ -1897,6 +1897,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "trayd-app",
+ "trayd-tui-ui",
 ]
 
 [[package]]
@@ -1936,6 +1937,13 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "tokio",
+]
+
+[[package]]
+name = "trayd-tui-ui"
+version = "0.3.0"
+dependencies = [
+ "ratatui",
 ]
 
 [[package]]

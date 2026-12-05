@@ -22,7 +22,7 @@ flowchart TD
         tray_tui[tray-tui]
     end
     subgraph l1 [Design system: no domain logic]
-        trayd_tui_ui[trayd-tui-ui: planned]
+        trayd_tui_ui[trayd-tui-ui]
     end
     subgraph l2 [Use cases]
         trayd_app[trayd-app]
@@ -71,7 +71,7 @@ flowchart TD
 | ----- | ----- | ---- | ----- |
 | `libtrayd` | Domain and its IO | The StatusNotifier tray host over D-Bus: items, menus, the model | argument parsing, the IPC wire |
 | `trayd-app` | Use cases | The IPC protocol trayd, trayctl and tray-tui share: its messages, the line codec and the socket client, and the items as trayctl prints them | drawing, argument parsing |
-| `trayd-tui-ui` (planned) | Design system | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
+| `trayd-tui-ui` | Design system | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `trayd` | Frontend | The tray daemon and its CLI: cli, config, logger, the daemon | the wire format's code |
 | `trayctl` | Frontend | The one-shot menu orchestrator: cli, logger, the dmenu bridge | the wire format's code |
 | `tray-tui` | Frontend | The terminal UI: config, logger, screens (state, view model, view) and widgets | the wire format's code |

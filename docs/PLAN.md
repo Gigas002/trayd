@@ -39,8 +39,8 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 | trayd-app | `protocol/` | The messages (from `trayd/src/ipc/protocol.rs`) |
 | trayd-app | `codec/` | One JSON line per message, the request size limit |
 | trayd-app | `client/` | The socket client: ping, items, a menu, activate, the other SNI calls, subscribe |
-| trayd-tui-ui | `tokens/` | The colors by role (dim, error, warning, highlight) |
-| trayd-tui-ui | `atoms/` | A hint, a status line, a check mark, a shortcut, a separator |
+| trayd-tui-ui | `tokens/` | The styles by role (dim, error, warning, highlight, selected) |
+| trayd-tui-ui | `atoms/` | A status line, a check mark, a shortcut, an aside, a separator |
 | trayd-tui-ui | `molecules/` | A titled list with a highlighted row |
 | trayd | `ipc/server/`, `daemon/`, `cli/`, `config/`, `logger/` | As today, on `trayd-app`'s protocol |
 | trayctl | `cli/`, `dmenu/`, `logger/` | As today, on `trayd-app`'s client |
@@ -68,7 +68,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 - [x] 1.2 Workspace lints; public items documented; module folders (`error/`).
 - [x] 1.3 `trayd-app`: protocol, codec, client; the binaries use it. Done when the wire
       golden is identical.
-- [ ] 1.4 `trayd-tui-ui`: tokens, atoms, molecules; tray-tui draws with them.
+- [x] 1.4 `trayd-tui-ui`: tokens, atoms, molecules; tray-tui draws with them.
 - [ ] 1.5 tray-tui: the loop with its ports, `screens/tray` as state + view model + view,
       `widgets/`. Done when the tray-tui sessions are identical.
 - [ ] 1.6 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
@@ -85,3 +85,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
   `untagged enum IpcResponse` (was `Response`), as `trayd ping` already did. The binaries'
   tests of their private wire copies went with the copies; trayd-app's client is tested
   against a fake daemon.
+- 1.4: tray-tui's drawing uses the roles, atoms and the list; 33 scripted sessions (11
+  scripts: navigation, activation, menus and submenus, disabled rows, errors, the
+  daemon's updates and absence, an empty tray, quitting; 3 sizes) are identical, every
+  frame and every request.

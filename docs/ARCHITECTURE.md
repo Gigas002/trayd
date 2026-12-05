@@ -12,7 +12,7 @@ onto this repository, and what doesn't follow them yet.
 | ----- | ----- | ------ | ---- |
 | `libtrayd` | Domain and its IO | exists | The StatusNotifier tray host over D-Bus: items, menus, the model |
 | `trayd-app` | Use cases | exists | The IPC protocol trayd, trayctl and tray-tui share: its messages, the line codec and the socket client, and the items as trayctl prints them |
-| `trayd-tui-ui` | Design system | planned | The terminal's look: `tokens/` (the theme), `atoms/`, `molecules/`, from plain values |
+| `trayd-tui-ui` | Design system | exists | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values |
 | `trayd` | Frontend | exists | The tray daemon and its CLI: cli, config, logger, the daemon |
 | `trayctl` | Frontend | exists | The one-shot menu orchestrator: cli, logger, the dmenu bridge |
 | `tray-tui` | Frontend | exists | The terminal UI: config, logger, screens (state, view model, view) and widgets |
@@ -26,7 +26,7 @@ The code predates these rules; the refactor that brings it here comes next (the 
 2026-12-05). Until it lands, this is what differs. Nothing here excuses new code from a rule:
 new code follows the rules, and a change that touches an item below moves it toward them.
 
-- **New crates** to create: `trayd-tui-ui`; `trayd-app` exists.
+- **New crates** to create: none; `trayd-app` and `trayd-tui-ui` exist.
 - **Manifests against [CRATES.md](CRATES.md)**: none break it.
 - **UI** (§4.1): the look moves into the design system crate (tokens, atoms, molecules); each screen splits into state (`mod.rs`), `view_model/` and `view/`; widgets become `Props` + `props(...)` + `render`; the loop takes its clock and key source as ports; UI tests by layer (§7.8).
 - **Tooling** from the template: `scripts/gates.sh` (with the `crates` gate, `scripts/check_crates.py`), `stress.sh`, `coverage.sh` and `measure.py`. Until then, the commands in AGENTS.md.

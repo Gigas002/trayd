@@ -87,3 +87,10 @@ instead of their old copy's (`Response`).
 **Decision**: the clients decode the daemon's error code as `ErrorCode`, not a string.
 **Why**: the daemon and its clients ship together, from one workspace. **Cost**: a code
 an older client doesn't know fails to decode instead of printing.
+
+### trayd-tui-ui: roles, not a theme
+
+**Decision**: the design system's tokens are five roles (dim, error, warning, highlight,
+selected) in the terminal's own colors; tray-tui has no theme file, and gains none.
+**Why**: the look moves without changing (ARCHITECTURE.md §4.1); a theme file would be a
+feature. **Alternatives**: a palette struct with configurable colors (nothing reads one).

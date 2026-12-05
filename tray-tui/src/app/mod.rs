@@ -6,10 +6,12 @@ use std::time::Duration;
 use ratatui::DefaultTerminal;
 use ratatui::crossterm::event::{self, Event, KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span, Text};
-use ratatui::widgets::{Block, Borders, List, ListItem, ListState, Paragraph};
+use ratatui::widgets::ListItem;
 use tokio::sync::mpsc;
+use trayd_tui_ui::atoms;
+use trayd_tui_ui::molecules::list;
+use trayd_tui_ui::tokens::{Role, style};
 
 use crate::error::TuiError;
 use trayd_app::client::IpcClient;
@@ -373,7 +375,7 @@ impl App {
     }
 
     fn render_items(&self, f: &mut ratatui::Frame, area: Rect) {
-        let list_items: Vec<ListItem> = self
+        let rows: Vec<ListItem> = self
             .tray_items
             .iter()
             .map(|item| {
@@ -387,31 +389,25 @@ impl App {
                     .as_deref()
                     .or(item.tooltip_description.as_deref());
                 if let Some(tip) = tip {
-                    lines.push(Line::from(Span::styled(
-                        format!("  {tip}"),
-                        Style::default().fg(Color::DarkGray),
-                    )));
+                    lines.push(Line::from(atoms::aside(tip)));
                 }
                 ListItem::new(Text::from(lines))
             })
             .collect();
-
-        let list = List::new(list_items)
-            .block(
-                Block::default()
-                    .title(" System Tray ")
-                    .borders(Borders::ALL),
-            )
-            .highlight_style(Style::default().add_modifier(Modifier::REVERSED))
-            .highlight_symbol("> ");
 
         let selected = if self.tray_items.is_empty() {
             None
         } else {
             Some(self.items_cursor)
         };
-        let mut state = ListState::default().with_selected(selected);
-        f.render_stateful_widget(list, area, &mut state);
+        list::render(
+            f,
+            area,
+            " System Tray ".into(),
+            rows,
+            selected,
+            Role::Selected,
+        );
     }
 
     fn render_menu(&self, f: &mut ratatui::Frame, area: Rect) {
@@ -439,71 +435,53 @@ impl App {
         title.push(' ');
 
         let width = usize::from(area.width.saturating_sub(4));
-        let list_items: Vec<ListItem> = level
+        let rows: Vec<ListItem> = level
             .items
             .iter()
             .map(|item| {
                 if item.separator {
-                    return ListItem::new("─".repeat(width))
-                        .style(Style::default().fg(Color::DarkGray));
+                    return atoms::separator(width);
                 }
-                let check = match item.checked {
-                    Some(true) => "[x] ",
-                    Some(false) => "[ ] ",
-                    None => "",
-                };
+                let check = atoms::check_mark(item.checked);
                 let suffix = if item.is_submenu { " ▶" } else { "" };
                 let mut spans = vec![Span::raw(format!("{check}{}{suffix}", item.label))];
                 if let Some(shortcut) = &item.shortcut {
-                    spans.push(Span::styled(
-                        format!("  {shortcut}"),
-                        Style::default().fg(Color::DarkGray),
-                    ));
+                    spans.push(atoms::shortcut(shortcut));
                 }
                 let row = ListItem::new(Line::from(spans));
                 if item.enabled {
                     row
                 } else {
-                    row.style(Style::default().fg(Color::DarkGray))
+                    row.style(style(Role::Dim))
                 }
             })
             .collect();
-
-        let list = List::new(list_items)
-            .block(Block::default().title(title).borders(Borders::ALL))
-            .highlight_style(
-                Style::default()
-                    .fg(Color::Yellow)
-                    .add_modifier(Modifier::BOLD),
-            )
-            .highlight_symbol("> ");
 
         let selected = if level.items.is_empty() {
             None
         } else {
             Some(level.cursor)
         };
-        let mut state = ListState::default().with_selected(selected);
-        f.render_stateful_widget(list, area, &mut state);
+        list::render(f, area, title, rows, selected, Role::Highlight);
     }
 
     fn render_status(&self, f: &mut ratatui::Frame, area: Rect) {
-        let (text, style) = if let Some(msg) = &self.status_msg {
-            (format!(" {msg}"), Style::default().fg(Color::Red))
+        let line = if let Some(msg) = &self.status_msg {
+            atoms::status_line(msg, Role::Error)
         } else if let Some(reason) = &self.disconnected {
-            (
-                format!(" trayd unreachable, retrying… ({reason})"),
-                Style::default().fg(Color::Yellow),
+            atoms::status_line(
+                &format!("trayd unreachable, retrying… ({reason})"),
+                Role::Warning,
             )
         } else {
             let hint = match &self.view {
-                View::Items => " j/k: navigate  Enter: activate/menu  m: open menu  q: quit",
-                View::Menu { .. } => " j/k: navigate  Enter: select  Esc: back  q: quit",
+                View::Items => "j/k: navigate  Enter: activate/menu  m: open menu  q: quit",
+                View::Menu { .. } => "j/k: navigate  Enter: select  Esc: back  q: quit",
             };
-            (hint.to_owned(), Style::default().fg(Color::DarkGray))
+            atoms::status_line(hint, Role::Dim)
         };
 
-        f.render_widget(Paragraph::new(text).style(style), area);
+        f.render_widget(line, area);
     }
 }
 

@@ -1,0 +1,15 @@
+[package]
+name = "trayd-tui-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+keywords.workspace = true
+repository.workspace = true
+description = "tray-tui's terminal design system: tokens, atoms, molecules; no tray logic."
+publish = false
+
+[dependencies]
+ratatui = { workspace = true }
+
+[lints]
+workspace = true
