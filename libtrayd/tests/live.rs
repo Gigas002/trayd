@@ -115,6 +115,24 @@ async fn second_host_does_not_take_over_the_watcher() {
     .await;
 }
 
+/// Regression: the host subscribed to an item's change signals only after it had read its
+/// properties and listed it, so a change in between was lost and the item kept the old
+/// value until the next one (under load, the first change after registration).
+#[tokio::test]
+async fn a_change_while_the_host_reads_the_item_is_not_lost() {
+    let bus = test_bus!();
+    let host = bus.host().await;
+    let state = FakeState {
+        retitle_on_read: Some("Renamed".into()),
+        ..FakeState::default()
+    };
+    let app = FakeApp::new(&bus, state).await;
+    app.register_as("org.example.Fake").await;
+    wait_for(&host, "the title changed during registration", |i| {
+        i.len() == 1 && i[0].title == "Renamed"
+    })
+    .await;
+}
 #[tokio::test]
 async fn every_change_signal_refreshes_the_item() {
     let bus = test_bus!();

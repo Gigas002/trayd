@@ -11,6 +11,7 @@ Findings and fixes from the audit in [`docs/AUDIT.md`](docs/AUDIT.md).
 
 ### Fixed
 
+- **`libtrayd`**: a change an app signalled while the host was reading its properties (or right after) was lost, and the item kept the old value until the next change; the host now subscribes to the item's signals first.
 - **`libtrayd`**: title, icon, tooltip, overlay and menu changes after the first were never seen: zbus cached the properties and SNI apps don't send `PropertiesChanged`.
 - **`libtrayd`**: a burst of more than 64 change signals (e.g. 500 `NewIcon`) froze the whole D-Bus connection for good; signals are now coalesced and never block the reader.
 - **`libtrayd`**: one app that never answered property reads blocked every other registration until it exited; registrations now run concurrently and every D-Bus call has a 10 s timeout.

@@ -23,6 +23,10 @@ use zbus::{ObjectPath, OwnedVariant, object_server::SignalEmitter};
 
 use crate::{
     TraydError,
+    dbus::item::{
+        NewAttentionIconStream, NewIconStream, NewIconThemePathStream, NewMenuStream,
+        NewOverlayIconStream, NewStatusStream, NewTitleStream, NewToolTipStream,
+    },
     dbus::watcher::{SharedWatcherInner, service_belongs_to},
     dbus::{DBusMenuProxy, StatusNotifierItemProxy, StatusNotifierWatcher, WatcherMsg},
     model::{
@@ -751,6 +755,16 @@ async fn handle_item_registered(
         }
     };
 
+    // Subscribe before reading the properties: a change the app signals while (or right
+    // after) they are read waits in the streams instead of being lost.
+    let signals = match ItemSignals::subscribe(&proxy).await {
+        Ok(signals) => Some(signals),
+        Err(e) => {
+            warn!(%e, %service_id, "signal watcher: subscribing to change signals failed");
+            None
+        }
+    };
+
     let well_known = lookup_well_known_name(conn, &bus_name).await;
     let item = fetch_item_properties(
         &proxy,
@@ -770,15 +784,16 @@ async fn handle_item_registered(
         debug!(%service_id, "app left during registration; not adding it");
         return;
     }
-    let handle = tokio::spawn(run_item_signal_watcher(
-        conn.clone(),
-        Arc::clone(&inner),
-        id.clone(),
-        bus_name.to_owned(),
-        object_path.to_owned(),
-        well_known,
-    ));
-    state.set_item_task(id.clone(), handle);
+    if let Some(signals) = signals {
+        let handle = tokio::spawn(run_item_signal_watcher(
+            Arc::clone(&inner),
+            id.clone(),
+            proxy,
+            signals,
+            well_known,
+        ));
+        state.set_item_task(id.clone(), handle);
+    }
     state.insert_item(item.clone());
     let _ = inner.events_tx.send(HostEvent::ItemAdded(item));
     debug!(%service_id, "item added to cache");
@@ -1120,7 +1135,35 @@ impl Drop for AbortOnDrop {
     }
 }
 
-/// Long-running per-item task: subscribes to SNI property-change signals and
+/// An item's change-signal streams, subscribed before its properties are read.
+struct ItemSignals {
+    new_icon: NewIconStream,
+    new_title: NewTitleStream,
+    new_status: NewStatusStream,
+    new_attention: NewAttentionIconStream,
+    new_overlay: NewOverlayIconStream,
+    new_menu: NewMenuStream,
+    new_theme_path: NewIconThemePathStream,
+    new_tool_tip: NewToolTipStream,
+}
+
+impl ItemSignals {
+    /// Adds the match rules for every SNI change signal of `proxy`'s item.
+    async fn subscribe(proxy: &StatusNotifierItemProxy<'static>) -> zbus::Result<Self> {
+        Ok(Self {
+            new_icon: proxy.receive_new_icon().await?,
+            new_title: proxy.receive_new_title().await?,
+            new_status: proxy.receive_new_status().await?,
+            new_attention: proxy.receive_new_attention_icon().await?,
+            new_overlay: proxy.receive_new_overlay_icon().await?,
+            new_menu: proxy.receive_new_menu().await?,
+            new_theme_path: proxy.receive_new_icon_theme_path().await?,
+            new_tool_tip: proxy.receive_new_tool_tip().await?,
+        })
+    }
+}
+
+/// Long-running per-item task: reads the item's SNI property-change signals and
 /// keeps the in-process item cache fresh.
 ///
 /// The signal loop itself never waits on D-Bus: it only records what changed
@@ -1133,77 +1176,22 @@ impl Drop for AbortOnDrop {
 /// The task exits naturally when all signal streams close (i.e. the app's bus
 /// name disappears); the refresher is aborted with it.
 async fn run_item_signal_watcher(
-    conn: zbus::Connection,
     inner: Arc<TrayHostInner>,
     id: ItemId,
-    bus_name: String,
-    object_path: String,
+    proxy: StatusNotifierItemProxy<'static>,
+    signals: ItemSignals,
     well_known: Option<String>,
 ) {
-    let proxy = match build_proxy(&conn, &bus_name, &object_path).await {
-        Ok(p) => p,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: failed to build proxy");
-            return;
-        }
-    };
-
-    let new_icon = match proxy.receive_new_icon().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_icon subscribe failed");
-            return;
-        }
-    };
-    let new_title = match proxy.receive_new_title().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_title subscribe failed");
-            return;
-        }
-    };
-    let new_status = match proxy.receive_new_status().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_status subscribe failed");
-            return;
-        }
-    };
-    let new_attention = match proxy.receive_new_attention_icon().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_attention_icon subscribe failed");
-            return;
-        }
-    };
-    let new_overlay = match proxy.receive_new_overlay_icon().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_overlay_icon subscribe failed");
-            return;
-        }
-    };
-    let new_menu = match proxy.receive_new_menu().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_menu subscribe failed");
-            return;
-        }
-    };
-    let new_theme_path = match proxy.receive_new_icon_theme_path().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_icon_theme_path subscribe failed");
-            return;
-        }
-    };
-    let new_tool_tip = match proxy.receive_new_tool_tip().await {
-        Ok(s) => s,
-        Err(e) => {
-            warn!(%e, %id, "signal watcher: new_tool_tip subscribe failed");
-            return;
-        }
-    };
+    let ItemSignals {
+        new_icon,
+        new_title,
+        new_status,
+        new_attention,
+        new_overlay,
+        new_menu,
+        new_theme_path,
+        new_tool_tip,
+    } = signals;
 
     tokio::pin!(
         new_icon,
