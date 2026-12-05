@@ -61,3 +61,11 @@ weekly pull request, and every GitHub Actions update into another. **Why**: one 
 request a week to review, and the lockfile moves as a whole. **Alternatives**: majors in
 pull requests of their own (more pull requests). **Cost**: a major that breaks the build
 holds the whole group until it's fixed in that pull request.
+
+## 2026-12-05 The migration
+
+### Workspace lints
+
+**Decision**: the workspace warns on `missing_docs` and forbids `unsafe_code` (each crate
+forbade it with an attribute already). **Why**: one place for the lints every crate
+follows; the gates treat warnings as errors.

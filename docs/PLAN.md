@@ -65,7 +65,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 ### 1. The layered architecture
 
 - [x] 1.1 Dependencies updated, dependabot grouped (8d57f1a).
-- [ ] 1.2 Workspace lints; public items documented; module folders (`error/`).
+- [x] 1.2 Workspace lints; public items documented; module folders (`error/`).
 - [ ] 1.3 `trayd-app`: protocol, codec, client; the binaries use it. Done when the wire
       golden is identical.
 - [ ] 1.4 `trayd-tui-ui`: tokens, atoms, molecules; tray-tui draws with them.
@@ -77,3 +77,5 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 ## Progress
 
 - 1.1 8d57f1a.
+- 1.2: the lints moved from each crate's attribute to the workspace; `error.rs` and
+  libtrayd's `dbus/` files became module folders; each crate has a README.

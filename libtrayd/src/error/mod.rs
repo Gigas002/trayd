@@ -13,7 +13,12 @@ pub enum TraydError {
 
     /// D-Bus activation failed.
     #[error("activation failed for {app_id}: {reason}")]
-    ActivationFailed { app_id: String, reason: String },
+    ActivationFailed {
+        /// The item.
+        app_id: String,
+        /// What the bus said.
+        reason: String,
+    },
 
     /// Operation not yet implemented.
     #[error("not implemented yet")]

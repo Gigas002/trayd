@@ -1,4 +1,4 @@
-#![forbid(unsafe_code)]
+//! tray-tui: the tray in a terminal: the items, their menus, activation.
 
 mod app;
 mod config;

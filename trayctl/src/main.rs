@@ -1,4 +1,5 @@
-#![forbid(unsafe_code)]
+//! trayctl: one-shot tray commands for scripts and bars: list the items, follow the
+//! tray, activate or scroll an item, or walk its menu through a dmenu-style picker.
 
 mod cli;
 mod dmenu;

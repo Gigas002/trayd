@@ -31,7 +31,9 @@ pub enum WatcherMsg {
 
 // ─── Internal watcher state ──────────────────────────────────────────────────
 
+/// The watcher's state: the items registered with it.
 pub struct WatcherInner {
+    /// The registered items' service names, in registration order.
     pub items: Vec<String>,
 }
 
