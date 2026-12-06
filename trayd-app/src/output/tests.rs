@@ -54,3 +54,18 @@ fn pretty_output_is_indented() {
     );
     assert_eq!(items_pretty(&[]), "[]");
 }
+
+/// Titles and tooltips come from other applications. Printed as JSON, their control
+/// characters are escaped, so a title can't send escape sequences to the terminal.
+#[test]
+fn control_characters_in_an_item_s_text_are_escaped() {
+    let mut hostile = item("a\u{1b}[2J");
+    hostile.title = Some("\u{1b}]0;owned\u{7}".into());
+    for printed in [items_line(&[hostile.clone()]), items_pretty(&[hostile])] {
+        assert!(
+            !printed.chars().any(|c| c.is_control() && c != '\n'),
+            "{printed:?}"
+        );
+        assert!(printed.contains(r"\u001b]0;owned\u0007"), "{printed:?}");
+    }
+}
