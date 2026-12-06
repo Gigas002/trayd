@@ -231,3 +231,18 @@ DBUS_SESSION_BUS_ADDRESS=… trayd --socket "$XDG_RUNTIME_DIR/trayd-test.sock"
 - [ ] `RUST_LOG=debug tray-tui`: killing trayd shows "trayd unreachable" with
       nothing drawn over the UI; the held lines print on exit.
 - [ ] Idle CPU over 10 s is ~0 ms for trayd and tray-tui.
+
+## 10. Audit pass after the architecture refactor (2026-12-07)
+
+Covers what the refactor wrote or moved (trayd-app, trayd-tui-ui, tray-tui's screens and
+loop) and the text other applications control: tray-tui draws it through ratatui, which
+drops control characters; trayctl prints it as JSON, which escapes them. The `expect`s left
+outside tests are on pipes trayctl set up itself for dmenu. Gates green at the three feature
+levels (190 tests each); `scripts/stress.sh 20`: 20 × 7 binaries, 0 failures; coverage
+72.45 % of lines.
+
+| Finding | Severity | Status |
+| ------- | -------- | ------ |
+| trayctl's escaping of control characters in titles and tooltips had no test. | — | Test added (9cee2a2) |
+
+Nothing else was found.
