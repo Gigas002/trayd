@@ -4,7 +4,7 @@ tray-tui's look, from plain values: the styles by role, a few atoms and a titled
 knows nothing of the tray.
 
 May depend on: no workspace crate; restricted libraries: `ratatui`
-([docs/CRATES.md](../docs/CRATES.md)).
+([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |
 | ------ | ---- |

@@ -17,8 +17,8 @@ onto this repository.
 | `trayctl` | Frontend | The one-shot menu orchestrator: cli, logger, the dmenu bridge |
 | `tray-tui` | Frontend | The terminal UI: config, logger, screens (state, view model, view) and widgets |
 
-What each may depend on, and who owns what: [CRATES.md](CRATES.md). The crates sit at the
-repository root, not in `crates/` (§2).
+What each may depend on, and who owns what: [CRATES.md](CRATES.md). The crates sit in
+`crates/` (§2).
 
 ---
 
@@ -142,11 +142,11 @@ crates/
     src/                #   ui/ (the loop, input), screens/, widgets/
 ```
 
-Names are the project's: an existing `lib<name>` or `<name>-cli` keeps its name, as long as
-the layers stay apart. **This repository** keeps its crates at the root, not in `crates/`:
-§0 lists them. Shared dependency versions live in `[workspace.dependencies]`, the
-workspace's own crates included; crates use `name.workspace = true`. Every crate has
-`[lints] workspace = true`.
+Names are the project's: an existing `lib<name>` or `<name>-cli` keeps its name, as long
+as the layers stay apart. **This repository** keeps its crates in `crates/`, each in the
+folder of its name: §0 lists them. Shared dependency versions live in
+`[workspace.dependencies]`, the workspace's own crates included; crates use
+`name.workspace = true`. Every crate has `[lints] workspace = true`.
 
 ---
 
@@ -362,7 +362,7 @@ Tests must never touch the user's real files, services or network:
 - Network code is tested against a local mock server, never a live API.
 - Tests that need real hardware or services are `#[ignore]`, with the reason in the
   attribute and a manual checklist in the docs.
-- Tests that need D-Bus start their own private `dbus-daemon` (see `libtrayd/tests/common`) and never use the desktop session bus, where they would compete with the user's tray for `org.kde.StatusNotifierWatcher`. They skip when `dbus-daemon` is missing; CI installs it.
+- Tests that need D-Bus start their own private `dbus-daemon` (see `crates/libtrayd/tests/common`) and never use the desktop session bus, where they would compete with the user's tray for `org.kde.StatusNotifierWatcher`. They skip when `dbus-daemon` is missing; CI installs it.
 
 ### 7.4 Integration tests
 

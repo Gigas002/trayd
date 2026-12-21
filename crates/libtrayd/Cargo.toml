@@ -6,7 +6,7 @@ license.workspace = true
 repository.workspace = true
 description = "StatusNotifier tray host (D-Bus via zbus)."
 keywords.workspace = true
-readme = "../README.md"
+readme = "../../README.md"
 
 [dependencies]
 thiserror  = { workspace = true }

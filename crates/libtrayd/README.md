@@ -5,7 +5,7 @@ running), follows the items as they come and go, reads their properties, icons a
 DBusMenus, and calls them (activate, scroll, a menu row). No IPC, no command line.
 
 May depend on: no workspace crate; restricted libraries: `zbus`
-([docs/CRATES.md](../docs/CRATES.md)).
+([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |
 | ------ | ---- |

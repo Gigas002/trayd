@@ -4,7 +4,7 @@ One-shot tray commands over trayd's socket (`trayd-app`'s client): list or follo
 middle-click one, or walk its menu through a dmenu-style picker (tofi, rofi, fuzzel).
 
 May depend on: `trayd-app`; restricted libraries: `clap`, `tracing-subscriber`
-([docs/CRATES.md](../docs/CRATES.md)).
+([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |
 | ------ | ---- |
