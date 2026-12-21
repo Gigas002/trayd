@@ -4,7 +4,7 @@ The tray daemon: hosts the tray with `trayd-core` and serves it on a Unix socket
 ([docs/IPC.md](../../docs/IPC.md)); `trayd ping` asks a running daemon if it answers.
 
 May depend on: `trayd-core`, `trayd-app`; restricted libraries: `clap`, `toml`,
-`tracing-subscriber` ([docs/CRATES.md](../../docs/CRATES.md)).
+`tracing-subscriber` ([crates/README.md](../README.md)).
 
 | Module | What |
 | ------ | ---- |

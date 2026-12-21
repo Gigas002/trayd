@@ -49,7 +49,7 @@ Unchanged: [README.md](../README.md), [docs/IPC.md](IPC.md).
 | tray-tui | `widgets/` | The item list, the menu, the status bar |
 | tray-tui | `app/` | Terminal setup and restore, the subscription task, the client as the `Tray` port |
 
-**Crate rules**: [CRATES.md](CRATES.md) as agreed; no change.
+**Crate rules**: [CRATES.md](../crates/README.md) as agreed; no change.
 
 **Screens**: one, the tray: the items, or a menu (`Esc` back up the submenus).
 
