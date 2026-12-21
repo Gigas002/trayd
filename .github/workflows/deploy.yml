@@ -121,18 +121,20 @@ jobs:
           files: "*.tar.gz"
           generate_release_notes: true
 
+  # crates.io publishing is off for now (2026-12-21): a tag makes the GitHub release only.
+  # Uncomment this job to publish again.
   # Requires the CARGO_REGISTRY_TOKEN secret — see README for setup.
-  publish-crates-io:
-    name: Publish to crates.io
-    runs-on: ubuntu-latest
-    needs: github-release
-    if: github.event_name == 'push'
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - name: Publish trayd-core
-        run: cargo publish -p trayd-core
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+  # publish-crates-io:
+  #   name: Publish to crates.io
+  #   runs-on: ubuntu-latest
+  #   needs: github-release
+  #   if: github.event_name == 'push'
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #
+  #     - uses: dtolnay/rust-toolchain@stable
+  #
+  #     - name: Publish trayd-core
+  #       run: cargo publish -p trayd-core
+  #       env:
+  #         CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
