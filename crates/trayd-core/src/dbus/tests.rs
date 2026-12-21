@@ -1,6 +1,6 @@
 //! D-Bus layer compile-time tests.
 //!
-//! Live bus behaviour is covered by `crates/libtrayd/tests/live.rs` (private bus).
+//! Live bus behaviour is covered by `crates/trayd-core/tests/live.rs` (private bus).
 
 use super::watcher::{parse_service, service_belongs_to};
 

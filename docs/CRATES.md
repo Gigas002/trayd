@@ -26,11 +26,11 @@ flowchart TD
         trayd_app[trayd-app]
     end
     subgraph l3 [Domain and its IO]
-        libtrayd[libtrayd]
+        trayd_core[trayd-core]
     end
 
-    trayd_app --> libtrayd
-    trayd --> libtrayd
+    trayd_app --> trayd_core
+    trayd --> trayd_core
     trayd --> trayd_app
     trayctl --> trayd_app
     tray_tui --> trayd_app
@@ -42,10 +42,10 @@ flowchart TD
 <!-- crates:begin -->
 | Crate | Depends on | Tests also use | Restricted dependencies |
 | ----- | ---------- | -------------- | ----------------------- |
-| `libtrayd` |  |  | `zbus` |
-| `trayd-app` | `libtrayd` |  | `serde_json` |
+| `trayd-core` |  |  | `zbus` |
+| `trayd-app` | `trayd-core` |  | `serde_json` |
 | `trayd-tui-ui` |  |  | `ratatui` |
-| `trayd` | `libtrayd`, `trayd-app` |  | `clap`, `toml`, `tracing-subscriber` |
+| `trayd` | `trayd-core`, `trayd-app` |  | `clap`, `toml`, `tracing-subscriber` |
 | `trayctl` | `trayd-app` |  | `clap`, `tracing-subscriber` |
 | `tray-tui` | `trayd-app`, `trayd-tui-ui` |  | `clap`, `ratatui`, `toml`, `tracing-subscriber` |
 <!-- crates:end -->
@@ -67,7 +67,7 @@ flowchart TD
 
 | Crate | Layer | Owns | Never |
 | ----- | ----- | ---- | ----- |
-| `libtrayd` | Domain and its IO | The StatusNotifier tray host over D-Bus: items, menus, the model | argument parsing, the IPC wire |
+| `trayd-core` | Domain and its IO | The StatusNotifier tray host over D-Bus: items, menus, the model | argument parsing, the IPC wire |
 | `trayd-app` | Use cases | The IPC protocol trayd, trayctl and tray-tui share: its messages, the line codec and the socket client, and the items as trayctl prints them | drawing, argument parsing |
 | `trayd-tui-ui` | Design system | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `trayd` | Frontend | The tray daemon and its CLI: cli, config, logger, the daemon | the wire format's code |

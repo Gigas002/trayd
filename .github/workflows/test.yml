@@ -35,9 +35,9 @@ jobs:
         run: cargo test --workspace --all-features --verbose
       - name: Run tests (--no-default-features)
         run: cargo test --workspace --no-default-features --verbose
-      - name: Generate coverage report (libtrayd)
+      - name: Generate coverage report (trayd-core)
         run: |
-          cargo llvm-cov --all-features -p libtrayd --lcov --output-path lcov-libtrayd.info
+          cargo llvm-cov --all-features -p trayd-core --lcov --output-path lcov-trayd-core.info
       - name: Generate coverage report (trayd)
         run: |
           cargo llvm-cov --all-features -p trayd --lcov --output-path lcov-trayd.info
@@ -47,12 +47,12 @@ jobs:
       - name: Generate coverage report (tray-tui)
         run: |
           cargo llvm-cov --all-features -p tray-tui --lcov --output-path lcov-tray-tui.info
-      - name: Upload libtrayd coverage to Codecov
+      - name: Upload trayd-core coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: ./lcov-libtrayd.info
-          flags: libtrayd
-          name: libtrayd
+          files: ./lcov-trayd-core.info
+          flags: trayd-core
+          name: trayd-core
           fail_ci_if_error: false
           verbose: true
         env:

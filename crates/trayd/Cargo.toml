@@ -14,7 +14,7 @@ path = "src/main.rs"
 [dependencies]
 base64-ng = { workspace = true }
 clap = { workspace = true }
-libtrayd = { workspace = true }
+trayd-core = { workspace = true }
 trayd-app = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }

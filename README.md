@@ -25,13 +25,13 @@ flowchart LR
   trayctl -->|spawn per submenu level| dmenu
 ```
 
-| Component    | Role                                     | Lifecycle              | Spawns?                      |
-| ------------ | ---------------------------------------- | ---------------------- | ---------------------------- |
-| **trayd**    | SNI watcher, icon/menu cache, IPC server | Persistent daemon      | **Never**                    |
-| **libtrayd** | D-Bus + in-memory `TrayHost` (library)   | Linked only by `trayd` | —                            |
-| **trayctl**  | IPC → subscribe stream / dmenu bridge    | One-shot per click     | dmenu tool per submenu level |
-| **tray-tui** | ratatui terminal UI over IPC             | On-demand              | **Never**                    |
-| **client**   | Any consumer of the IPC socket           | Any                    | User-defined                 |
+| Component      | Role                                     | Lifecycle              | Spawns?                      |
+| -------------- | ---------------------------------------- | ---------------------- | ---------------------------- |
+| **trayd**      | SNI watcher, icon/menu cache, IPC server | Persistent daemon      | **Never**                    |
+| **trayd-core** | D-Bus + in-memory `TrayHost` (library)   | Linked only by `trayd` | —                            |
+| **trayctl**    | IPC → subscribe stream / dmenu bridge    | One-shot per click     | dmenu tool per submenu level |
+| **tray-tui**   | ratatui terminal UI over IPC             | On-demand              | **Never**                    |
+| **client**     | Any consumer of the IPC socket           | Any                    | User-defined                 |
 
 ## Running
 
@@ -219,6 +219,6 @@ systemctl --user enable --now trayd
 
 ## Writing a client
 
-Any process can connect to the socket and speak the NDJSON protocol — bars, TUIs, scripts, or custom tools. No dependency on `libtrayd` is required; the wire types are small enough to duplicate locally. That said, `libtrayd` is a standalone library and can be embedded directly if you prefer that approach over a running daemon.
+Any process can connect to the socket and speak the NDJSON protocol — bars, TUIs, scripts, or custom tools. No dependency on `trayd-core` is required; the wire types are small enough to duplicate locally. That said, `trayd-core` is a standalone library and can be embedded directly if you prefer that approach over a running daemon.
 
 See [`docs/IPC.md`](docs/IPC.md) for the complete wire format and golden request/response fixtures under `examples/ipc-examples/`.

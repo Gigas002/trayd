@@ -10,7 +10,7 @@ onto this repository.
 
 | Crate | Layer | Owns |
 | ----- | ----- | ---- |
-| `libtrayd` | Domain and its IO | The StatusNotifier tray host over D-Bus: items, menus, the model |
+| `trayd-core` | Domain and its IO | The StatusNotifier tray host over D-Bus: items, menus, the model |
 | `trayd-app` | Use cases | The IPC protocol trayd, trayctl and tray-tui share: its messages, the line codec and the socket client, and the items as trayctl prints them |
 | `trayd-tui-ui` | Design system | The terminal's look: `tokens/` (the styles by role), `atoms/`, `molecules/`, from plain values |
 | `trayd` | Frontend | The tray daemon and its CLI: cli, config, logger, the daemon |
@@ -362,7 +362,7 @@ Tests must never touch the user's real files, services or network:
 - Network code is tested against a local mock server, never a live API.
 - Tests that need real hardware or services are `#[ignore]`, with the reason in the
   attribute and a manual checklist in the docs.
-- Tests that need D-Bus start their own private `dbus-daemon` (see `crates/libtrayd/tests/common`) and never use the desktop session bus, where they would compete with the user's tray for `org.kde.StatusNotifierWatcher`. They skip when `dbus-daemon` is missing; CI installs it.
+- Tests that need D-Bus start their own private `dbus-daemon` (see `crates/trayd-core/tests/common`) and never use the desktop session bus, where they would compete with the user's tray for `org.kde.StatusNotifierWatcher`. They skip when `dbus-daemon` is missing; CI installs it.
 
 ### 7.4 Integration tests
 

@@ -1,7 +1,7 @@
 use crate::config::Config;
 use crate::error::TraydBinError;
 use crate::ipc::server::IpcServer;
-use libtrayd::TrayHost;
+use trayd_core::TrayHost;
 
 pub async fn run(config: &Config) -> Result<(), TraydBinError> {
     let socket_path = config.socket_path()?;

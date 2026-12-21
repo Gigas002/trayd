@@ -3,7 +3,7 @@
 mod common;
 
 use common::{FakeApp, FakeState, Prop, Row, wait_for};
-use libtrayd::{ItemId, ScrollOrientation, TraydError};
+use trayd_core::{ItemId, ScrollOrientation, TraydError};
 
 #[tokio::test]
 async fn registered_item_is_listed_with_its_properties() {
@@ -85,11 +85,11 @@ async fn unknown_item_is_not_found() {
     let id = ItemId::from("org.example.Nobody".to_owned());
     assert!(matches!(
         host.activate(&id, 0).await,
-        Err(libtrayd::TraydError::NotFound(_))
+        Err(trayd_core::TraydError::NotFound(_))
     ));
     assert!(matches!(
         host.get_menu(&id, None).await,
-        Err(libtrayd::TraydError::NotFound(_))
+        Err(trayd_core::TraydError::NotFound(_))
     ));
 }
 
@@ -98,7 +98,7 @@ async fn second_host_does_not_take_over_the_watcher() {
     let bus = test_bus!();
     let first = bus.host().await;
 
-    let second = libtrayd::TrayHost::start_on(&bus.address).await;
+    let second = trayd_core::TrayHost::start_on(&bus.address).await;
     assert!(
         matches!(&second, Err(e) if e.is_watcher_taken()),
         "second host must fail, got {:?}",

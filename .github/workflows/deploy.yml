@@ -132,7 +132,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - name: Publish libtrayd
-        run: cargo publish -p libtrayd
+      - name: Publish trayd-core
+        run: cargo publish -p trayd-core
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

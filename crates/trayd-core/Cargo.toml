@@ -1,5 +1,5 @@
 [package]
-name = "libtrayd"
+name = "trayd-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

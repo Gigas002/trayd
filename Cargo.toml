@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/libtrayd", "crates/trayd-app", "crates/trayd-tui-ui", "crates/trayd", "crates/trayctl", "crates/tray-tui"]
+members = ["crates/trayd-core", "crates/trayd-app", "crates/trayd-tui-ui", "crates/trayd", "crates/trayctl", "crates/tray-tui"]
 resolver = "3"
 
 [workspace.package]
@@ -12,7 +12,7 @@ version = "0.3.1"
 [workspace.dependencies]
 base64-ng = "2"
 clap = { version = "4", features = ["derive"] }
-libtrayd = { path = "crates/libtrayd" }
+trayd-core = { path = "crates/trayd-core" }
 trayd-app = { path = "crates/trayd-app" }
 trayd-tui-ui = { path = "crates/trayd-tui-ui" }
 ratatui = { version = "0.30", features = ["crossterm"] }

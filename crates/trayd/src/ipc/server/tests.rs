@@ -13,7 +13,7 @@ use super::IpcServer;
 /// where the host would compete with the user's tray for the watcher name.
 struct Server {
     bus: std::process::Child,
-    host: libtrayd::TrayHost,
+    host: trayd_core::TrayHost,
     handle: tokio::task::JoinHandle<()>,
     path: std::path::PathBuf,
 }
@@ -51,7 +51,7 @@ async fn start_server(tag: &str) -> Option<Server> {
     let address = address.trim().to_owned();
 
     let path = std::env::temp_dir().join(format!("trayd-test-{}-{}.sock", tag, std::process::id()));
-    let host = libtrayd::TrayHost::start_on(&address)
+    let host = trayd_core::TrayHost::start_on(&address)
         .await
         .expect("start host on the private bus");
     let server = IpcServer::new(&path, host.clone());
@@ -252,7 +252,7 @@ async fn socket_is_private_to_the_user() {
 #[test]
 fn menu_rows_carry_their_state() {
     use super::to_menu_item;
-    let node = |id, label: &str| libtrayd::MenuNode {
+    let node = |id, label: &str| trayd_core::MenuNode {
         id,
         label: label.into(),
         enabled: true,
@@ -367,7 +367,7 @@ async fn item_methods_on_an_unknown_app_return_not_found() {
 #[test]
 fn menu_rows_carry_icons_and_shortcuts() {
     use super::{MAX_MENU_ICON_BYTES, format_shortcuts, to_menu_item};
-    let mut node = libtrayd::MenuNode {
+    let mut node = trayd_core::MenuNode {
         id: 4,
         label: "Save".into(),
         enabled: true,

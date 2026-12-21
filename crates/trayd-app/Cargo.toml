@@ -9,7 +9,7 @@ description = "What trayd's frontends share: the IPC protocol, its line codec an
 publish = false
 
 [dependencies]
-libtrayd = { workspace = true }
+trayd-core = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

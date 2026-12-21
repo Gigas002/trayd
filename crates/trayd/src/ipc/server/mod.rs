@@ -5,7 +5,7 @@ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{UnixListener, UnixStream};
 use tokio::sync::broadcast::error::RecvError;
 
-use libtrayd::{ItemId, PixmapData, TrayHost, TraydError};
+use trayd_core::{ItemId, PixmapData, TrayHost, TraydError};
 
 use crate::error::TraydBinError;
 
@@ -324,7 +324,7 @@ pub(crate) fn format_shortcuts(shortcuts: &[Vec<String>]) -> Option<String> {
     (!text.is_empty()).then_some(text)
 }
 
-pub(crate) fn to_menu_item(node: libtrayd::MenuNode) -> MenuItem {
+pub(crate) fn to_menu_item(node: trayd_core::MenuNode) -> MenuItem {
     let icon_png = (!node.icon_data.is_empty() && node.icon_data.len() <= MAX_MENU_ICON_BYTES)
         .then(|| base64(&node.icon_data));
     MenuItem {
@@ -341,9 +341,9 @@ pub(crate) fn to_menu_item(node: libtrayd::MenuNode) -> MenuItem {
     }
 }
 
-fn to_minimal(item: &libtrayd::TrayItem) -> MinimalTrayItem {
+fn to_minimal(item: &trayd_core::TrayItem) -> MinimalTrayItem {
     // For items needing attention, prefer the attention icon name when available.
-    let icon_handle = if item.status == libtrayd::TrayStatus::NeedsAttention {
+    let icon_handle = if item.status == trayd_core::TrayStatus::NeedsAttention {
         item.attention_icon
             .as_handle()
             .or_else(|| item.icon.as_handle())
@@ -384,7 +384,7 @@ fn to_minimal(item: &libtrayd::TrayItem) -> MinimalTrayItem {
         // What `get_pixmap` would serve: the attention pixmaps take over
         // while the item needs attention and has some.
         has_pixmap: !item.icon.pixmaps.is_empty()
-            || (item.status == libtrayd::TrayStatus::NeedsAttention
+            || (item.status == trayd_core::TrayStatus::NeedsAttention
                 && !item.attention_icon.pixmaps.is_empty()),
         overlay_has_pixmap: !item.overlay_icon.pixmaps.is_empty(),
     }

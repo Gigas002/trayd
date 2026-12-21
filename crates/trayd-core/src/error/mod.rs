@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-/// Errors from the `libtrayd` tray host.
+/// Errors from the `trayd-core` tray host.
 #[derive(Debug, Error)]
 pub enum TraydError {
     /// D-Bus transport or protocol error.

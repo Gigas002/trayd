@@ -8,7 +8,7 @@
 
 ## Consumers
 
-Any process can connect to `$XDG_RUNTIME_DIR/trayd.sock` and speak this protocol — bars, TUIs, scripts, or custom tools. No dependency on `libtrayd` is required; the wire types are small enough to duplicate locally. `libtrayd` is also available as a standalone library if you want to embed the SNI host directly rather than talk to a running daemon.
+Any process can connect to `$XDG_RUNTIME_DIR/trayd.sock` and speak this protocol — bars, TUIs, scripts, or custom tools. No dependency on `trayd-core` is required; the wire types are small enough to duplicate locally. `trayd-core` is also available as a standalone library if you want to embed the SNI host directly rather than talk to a running daemon.
 
 ---
 

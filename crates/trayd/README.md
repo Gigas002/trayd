@@ -1,9 +1,9 @@
 # trayd
 
-The tray daemon: hosts the tray with `libtrayd` and serves it on a Unix socket
+The tray daemon: hosts the tray with `trayd-core` and serves it on a Unix socket
 ([docs/IPC.md](../../docs/IPC.md)); `trayd ping` asks a running daemon if it answers.
 
-May depend on: `libtrayd`, `trayd-app`; restricted libraries: `clap`, `toml`,
+May depend on: `trayd-core`, `trayd-app`; restricted libraries: `clap`, `toml`,
 `tracing-subscriber` ([docs/CRATES.md](../../docs/CRATES.md)).
 
 | Module | What |

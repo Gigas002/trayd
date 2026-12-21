@@ -3,7 +3,7 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum TraydBinError {
     #[error(transparent)]
-    Host(#[from] libtrayd::TraydError),
+    Host(#[from] trayd_core::TraydError),
 
     #[error(transparent)]
     Io(#[from] std::io::Error),

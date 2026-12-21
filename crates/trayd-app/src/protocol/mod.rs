@@ -133,7 +133,7 @@ pub enum Orientation {
     Horizontal,
 }
 
-impl From<Orientation> for libtrayd::ScrollOrientation {
+impl From<Orientation> for trayd_core::ScrollOrientation {
     fn from(o: Orientation) -> Self {
         match o {
             Orientation::Vertical => Self::Vertical,

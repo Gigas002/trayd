@@ -1,4 +1,4 @@
-# libtrayd
+# trayd-core
 
 The StatusNotifier tray host over D-Bus: it registers as the watcher (or uses the one
 running), follows the items as they come and go, reads their properties, icons and
