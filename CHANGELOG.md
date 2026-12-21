@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The crates moved into `crates/`, each in the folder of its name.
+- **Breaking**: `libtrayd` is now `trayd-core` (Rust path `trayd_core`);
+  depend on `trayd-core` instead.
+- Tags no longer publish to crates.io for now: a release is on GitHub only.
+
 ## [0.3.0] - 2026-12-08
 
 Findings and fixes from the audit in [`docs/AUDIT.md`](docs/AUDIT.md).
